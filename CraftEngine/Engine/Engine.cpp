@@ -1,5 +1,6 @@
 #include "Engine.h"
 #include "Level\Level.h"
+#include "Core\Input.h"
 #include <Windows.h>
 #include <stdint.h>
 #include <iostream>
@@ -14,6 +15,9 @@ namespace Craft
 		// 이미 존재한다면 뭔가 이상한거임
 		assert(!instance);
 		instance = this;
+
+		// 입력 Boy 생성
+		input = std::make_unique<Input>();
 	}
 
 	Engine::~Engine()
@@ -106,12 +110,25 @@ namespace Craft
 
 	void Engine::ProcessInput()
 	{
+		assert(input);
+
+		input->ProcessInput();
+	}
+
+	void Engine::SavePreviousInputStates()
+	{
+		assert(input);
+		input->SavePreviousStates();
+	}
+
+	void Engine::Shutdown()
+	{
 	}
 
 	void Engine::OnInitialize()
 	{		
 		// 레벨에 이벤트 전달
-		if (mainLevel)
+		if (!mainLevel || mainLevel->HasInitialized())
 		{
 			return;
 		}
@@ -122,7 +139,7 @@ namespace Craft
 	void Engine::BeginPlay()
 	{
 		// 레벨에 이벤트 전달
-		if (mainLevel)
+		if (!mainLevel)
 		{
 			return;
 		}
@@ -134,7 +151,7 @@ namespace Craft
 	{
 		//std::cout << "Delta Time: " << deltaTime << " | FPS: " << (1.0f / deltaTime) << "\n";
 				// 레벨에 이벤트 전달
-		if (mainLevel)
+		if (!mainLevel)
 		{
 			return;
 		}
@@ -145,19 +162,11 @@ namespace Craft
 	void Engine::Draw()
 	{
 		// 레벨에 이벤트 전달
-		if (mainLevel)
+		if (!mainLevel)
 		{
 			return;
 		}
 
 		mainLevel->Draw();
-	}
-
-	void Engine::SavePreviousInputStates()
-	{
-	}
-
-	void Engine::Shutdown()
-	{
 	}
 }	

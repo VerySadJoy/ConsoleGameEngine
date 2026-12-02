@@ -1,16 +1,18 @@
 #pragma once
 
 #include "Actor\Actor.h"
+#include "Core/Core.h"
 #include <memory>
 #include <vector>
 
-namespace Craft {
+namespace Craft
+{
 	// 모든 게임 레벨의 기반이 되어야 하는 클라스
 	// 게임에 배치되는 Actor를 관리해야함
 	// Actor에 프레임 이벤트를 전달
 	// 기타 잡다한 기능을 Actor에 제공
 
-	class Level : public std::enable_shared_from_this<Level>
+	class CRAFT_API Level : public std::enable_shared_from_this<Level>
 	{
 		friend class Engine; // Engine이 Level의 private 멤버에 접근할 수 있도록 허용. 난 남용이 너무 좋아
 	public:
@@ -32,7 +34,7 @@ namespace Craft {
 			addRequestActorList.emplace_back(newActor);
 
 			// 주인님 찾아주기
-			newActor->SetOwner(this);	
+			newActor->SetOwner(shared_from_this());	
 			return newActor;
 		}
 

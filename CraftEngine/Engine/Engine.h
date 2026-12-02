@@ -1,11 +1,15 @@
 #pragma once
 
+#include "Core/Core.h"
 #include <memory>
 
 namespace Craft
 {
-	class Level; // Compile Time 쌀먹을 위해 Forward Declaration
-	class Engine
+	// Compile Time 쌀먹을 위해 Forward Declaration
+	class Level;
+	class Input;
+
+	class CRAFT_API Engine
 	{
 		// 뭔가 나중에 파일로 관리할 수 있으면 좋을 것 같음
 		struct EngineSettings
@@ -67,6 +71,8 @@ namespace Craft
 
 		// 추가 요청된 녀석
 		std::shared_ptr<Level> nextLevel;
+
+		std::unique_ptr<Input> input;
 	};
 
 }

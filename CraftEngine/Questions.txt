@@ -2,3 +2,23 @@ Engine을 싱글톤으로 만든 이유는 무엇인가?
 deltaTime은 왜 필요한가?
 고정 프레임 기반 설계의 장점은 무엇인가?
 Quit()를 즉시 종료가 아니라 플래그 기반으로 만든 이유는 무엇인가?
+
+Level이 필요한 이유는 무엇인가?
+액터 생성/삭제를 즉시 처리하지 않고 예약 처리하는 이유는?
+shared_ptr와 weak_ptr를 함께 쓰는 이유는?
+Engine이 Actor를 직접 관리하지 않고 Level을 통해 관리하는 장점은?
+
+GetKeyDown, GetKey, GetKeyUp의 차이는 무엇인가?
+왜 현재 상태와 이전 상태를 둘 다 저장해야 하는가?
+입력 수집(ProcessInput)과 상태 저장(SavePreviousStates)의 순서가 왜 중요한가?
+액터가 Input::Get()으로 직접 접근하는 구조의 장단점은 무엇인가?
+
+왜 엔진을 DLL로 분리하는가?
+CRAFT_API 매크로가 빌드 주체에 따라 어떻게 달라지는가?
+.lib와 .dll의 역할 차이는 무엇인가?
+게임 EXE 옆에 DLL이 없으면 왜 실행이 실패하는가?
+엔진 코드와 게임 코드가 분리되면 어떤 유지보수 이점이 생기는가?
+
+왜 좌표를 개별 int 두 개 대신 Vector2 타입으로 묶는가?
+Renderer가 즉시 출력이 아니라 Submit 큐를 쓰는 이유는?
+Clear -> DrawRenderQueue -> Present 3단계로 나누는 이유는?
