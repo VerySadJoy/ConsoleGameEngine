@@ -25,7 +25,7 @@ namespace Craft
 		Vector2 operator+(const Vector2& other) const;
 		Vector2 operator-(const Vector2& other) const;
 		Vector2 operator*(const Vector2& other) const;
-		Vector2 operator*(float value) const;
+		Vector2 operator*(int value) const;
 		Vector2 operator/(const Vector2& other) const;
 
 		// 대입 연산자 오버로딩

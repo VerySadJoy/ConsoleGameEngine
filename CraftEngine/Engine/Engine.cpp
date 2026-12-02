@@ -1,6 +1,7 @@
 #include "Engine.h"
-#include "Level\Level.h"
-#include "Core\Input.h"
+#include "Level/Level.h"
+#include "Core/Input.h"
+#include "Render/Renderer.h"
 #include <Windows.h>
 #include <stdint.h>
 #include <iostream>
@@ -18,6 +19,9 @@ namespace Craft
 
 		// 涝仿 Boy 积己
 		input = std::make_unique<Input>();
+
+		// Render Boy 积己
+		renderer = std::make_unique<Renderer>();
 	}
 
 	Engine::~Engine()
@@ -168,5 +172,7 @@ namespace Craft
 		}
 
 		mainLevel->Draw();
+
+		renderer->Draw();
 	}
 }	

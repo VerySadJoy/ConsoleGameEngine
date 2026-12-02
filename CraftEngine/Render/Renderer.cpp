@@ -1,6 +1,6 @@
 #include "Renderer.h"
-#include <cassert>
 #include "Windows.h"
+#include <cassert>
 #include <iostream>
 #include <vector>
 

@@ -22,3 +22,9 @@ CRAFT_API 매크로가 빌드 주체에 따라 어떻게 달라지는가?
 왜 좌표를 개별 int 두 개 대신 Vector2 타입으로 묶는가?
 Renderer가 즉시 출력이 아니라 Submit 큐를 쓰는 이유는?
 Clear -> DrawRenderQueue -> Present 3단계로 나누는 이유는?
+
+왜 Actor가 렌더링 속성을 갖도록 설계했는가?
+Submit 후 일괄 Draw하는 구조의 장점은?
+mainLevel->Draw() 후 renderer->Draw() 순서가 중요한 이유는?
+현재 구조에서 화면 깜빡임이 생기는 원인은 무엇인가?
+sortingOrder가 아직 동작하지 않는 상태에서 생길 수 있는 문제는 무엇인가?

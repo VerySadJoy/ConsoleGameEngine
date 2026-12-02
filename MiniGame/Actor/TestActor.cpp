@@ -1,9 +1,14 @@
 #include "TestActor.h"
-#include "Core\Input.h"
+#include "Core/Input.h"
 #include <iostream>
 #include <Windows.h>
 
 using namespace Craft;
+
+TestActor::TestActor() : Actor("@", Vector2(2, 2), Color::SuperWhite)
+{
+	sortingOrder = 5;
+}
 
 void TestActor::Tick(float deltaTime)
 {
@@ -15,15 +20,24 @@ void TestActor::Tick(float deltaTime)
 		QuitGame();
 	}
 
-	if (Input::Get().GetKey('A'))
-	{
-		std::cout << "A Presedd\n";
-	}
 
-	if (Input::Get().GetKeyUp('A'))
+	// 임시 화면은 40정도 일단 하드코딩
+	if (Input::Get().GetKey(VK_LEFT) && position.x > 0)
 	{
-		std::cout << "A No Pressed\n";
+		position.x--;
 	}
+	if (Input::Get().GetKey(VK_RIGHT) && position.x < 40)
+	{
+		position.x++;
+	}
+	if (Input::Get().GetKey(VK_UP) && position.y > 0)
+	{
+		position.y--;
+	}
+	if (Input::Get().GetKey(VK_DOWN) && position.y < 40)
+	{
+		position.y++;
+	}
+}
 
-	//std::cout << "[TestActor] Tick: " << deltaTime << " | FPS: " << (1.0f / deltaTime) << "\n";
-}	
+

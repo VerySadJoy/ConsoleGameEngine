@@ -8,6 +8,7 @@ namespace Craft
 	// Compile Time 쌀먹을 위해 Forward Declaration
 	class Level;
 	class Input;
+	class Renderer;
 
 	class CRAFT_API Engine
 	{
@@ -20,7 +21,7 @@ namespace Craft
 	public:
 		Engine();
 		virtual ~Engine();
-		
+
 		// 게임 루프를 실행하는 함수가 될것이다
 		void Run();
 
@@ -34,7 +35,7 @@ namespace Craft
 
 		static Engine& Get();
 
-	protected:	
+	protected:
 		// 입력 처리?
 		void ProcessInput();
 
@@ -59,7 +60,7 @@ namespace Craft
 	protected:
 		// 엔진 설정
 		EngineSettings settings;
-		
+
 		// 종료용 플래그
 		bool isQuit = false;
 
@@ -72,6 +73,7 @@ namespace Craft
 		// 추가 요청된 녀석
 		std::shared_ptr<Level> nextLevel;
 
+		std::unique_ptr<Renderer> renderer;
 		std::unique_ptr<Input> input;
 	};
 

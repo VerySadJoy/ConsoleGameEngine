@@ -1,9 +1,10 @@
 #include "Actor.h"
 #include "Engine\Engine.h"
 #include "Level\Level.h"
+#include "Render/Renderer.h"
 
 namespace Craft {
-	Actor::Actor()
+	Actor::Actor(const std::string& image, const Vector2& position, Color color) : image(image), position(position), color(color), width(static_cast<int>(image.length()))
 	{
 	}
 
@@ -22,6 +23,13 @@ namespace Craft {
 
 	void Actor::Draw()
 	{
+		if (!IsActive())
+		{
+			return;
+		}
+
+		// 그려주세요
+		Renderer::Get().Submit(image, position, color, sortingOrder);
 	}
 
 	void Actor::Destroy()
@@ -43,5 +51,15 @@ namespace Craft {
 	void Actor::SetOwner(std::weak_ptr<Level> newOwner)
 	{
 		owner = newOwner;
+	}
+
+	void Actor::SetPosition(const Vector2& position)
+	{
+		if (this->position == position)
+		{
+			return;
+		}
+
+		this->position = position;
 	}
 }	
