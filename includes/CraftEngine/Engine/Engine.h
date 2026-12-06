@@ -16,6 +16,10 @@ namespace Craft
 		struct EngineSettings
 		{
 			float frameRate = 120.0f; // 기본 프레임 레이트
+
+			// 화면 크기
+			int width = 100;
+			int height = 100;
 		};
 
 	public:

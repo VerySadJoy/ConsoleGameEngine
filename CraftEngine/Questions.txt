@@ -28,3 +28,16 @@ Submit 후 일괄 Draw하는 구조의 장점은?
 mainLevel->Draw() 후 renderer->Draw() 순서가 중요한 이유는?
 현재 구조에서 화면 깜빡임이 생기는 원인은 무엇인가?
 sortingOrder가 아직 동작하지 않는 상태에서 생길 수 있는 문제는 무엇인가?
+
+왜 system("cls") 기반 렌더링은 깜빡임이 발생하는가?
+ScreenBuffer는 Renderer와 역할이 어떻게 다른가?
+
+왜 CHAR_INFO[] 배열을 별도로 두는가?
+ScreenBuffer 2개를 만드는 이유는 무엇인가?
+WriteConsoleOutputA 방식이 std::cout 반복 출력보다 유리한 점은?
+
+왜 DrawRenderQueue에서 문자열 전체가 아니라 가시 구간(visibleStart~visibleEnd)만 그려야 하는가?
+sortingOrder를 문자 셀 단위로 비교하는 이유는 무엇인가?
+Clear를 system("cls")에서 프레임/버퍼 초기화로 바꿨을 때 얻는 장점은?
+Present에서 currentBufferIndex = 1 - currentBufferIndex를 쓰는 이유는?
+Renderer와 ScreenBuffer의 책임을 분리하면 어떤 확장 이점이 생기는가?

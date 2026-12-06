@@ -21,7 +21,7 @@ namespace Craft
 		input = std::make_unique<Input>();
 
 		// Render Boy »ý¼º
-		renderer = std::make_unique<Renderer>();
+		renderer = std::make_unique<Renderer>(Vector2(settings.width, settings.height));
 	}
 
 	Engine::~Engine()

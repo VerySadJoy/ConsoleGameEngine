@@ -1,33 +1,73 @@
 #include "Renderer.h"
+#include "ScreenBuffer.h"
 #include "Windows.h"
 #include <cassert>
 #include <iostream>
 #include <vector>
+#include <memory>
 
 namespace Craft
 {
+	Renderer::Frame::Frame(int bufferCount)
+	{
+		charInfoArray = std::make_unique<CHAR_INFO[]>(bufferCount);
+		sortingOrderArray = std::make_unique<int[]>(bufferCount);
+	}
+
+	Renderer::Frame::~Frame()
+	{
+
+	}
+
+	void Renderer::Frame::Clear(const Vector2& screenSize)
+	{
+		const int width = screenSize.x;
+		const int height = screenSize.y;
+
+		for (int y = 0; y < height; ++y)
+		{
+			for (int x = 0; x < width; ++x)
+			{
+				// 2차원에서 1차원으로 주작하는 백준의 유서 깊은 알고리즘
+				const int index = (y * width) + x;
+
+				CHAR_INFO& info = charInfoArray[index];
+				info.Char.AsciiChar = ' ';
+				info.Attributes = 0;
+
+				sortingOrderArray[index] = -1;
+			}
+		}
+	}
+
+	// -------------------------------------------------저는 벽입니다------------------------------------------------------
+	
 	Renderer* Renderer::instance = nullptr;
 
-	Renderer::Renderer()
+	Renderer::Renderer(const Vector2 screenSize) : screenSize(screenSize)
 	{
 		assert(!instance);
 		instance = this;
 
-		// 커서 반작이는거 거슬림
-		CONSOLE_CURSOR_INFO info;
-		info.dwSize = 1;
-		info.bVisible = FALSE;
-		SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &info);
+		// 버퍼 생성
+		screenBufferArray[0] = std::make_unique<ScreenBuffer>(screenSize);
+		screenBufferArray[1] = std::make_unique<ScreenBuffer>(screenSize);
+		screenBufferArray[0]->Clear();
+		screenBufferArray[1]->Clear();
+	
+		// Default Buffer 설정
+		SetConsoleActiveScreenBuffer(screenBufferArray[0]->GetScreenBuffer());
+	
+		const int bufferCount = screenSize.x * screenSize.y;
+		frame = std::make_unique<Frame>(bufferCount);
+		frame->Clear(screenSize);
 	}
 
 	Renderer::~Renderer()
 	{
 		instance = nullptr;
 
-		CONSOLE_CURSOR_INFO info;
-		info.dwSize = 1;
-		info.bVisible = TRUE;
-		SetConsoleCursorInfo(GetStdHandle(STD_OUTPUT_HANDLE), &info);
+		SetConsoleActiveScreenBuffer(GetStdHandle(STD_OUTPUT_HANDLE));
 	}
 
 	void Renderer::Submit(const std::string& image, const Vector2& position, Color color, int sortingOrder)
@@ -58,38 +98,78 @@ namespace Craft
 
 	void Renderer::Clear()
 	{
-		// 사형!
-		system("cls");
+		frame->Clear(screenSize);
+
+		GetCurrentBuffer()->Clear();
 	}
 
 	void Renderer::DrawRenderQueue()
 	{
 		for (const RenderCommand& command : renderQueue)
 		{
-			// TODO: 이중버퍼 할거면 나아아아중에 순서 비교하는 부분
-			
-			// 1. 좌표 지정
-			COORD coordinate;
-			coordinate.X = static_cast<short>(command.position.x);
-			coordinate.Y = static_cast<short>(command.position.y);
-			SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coordinate);
+			// 그릴거 없으면 하지마
+			if (command.image.empty())
+			{
+				continue;
+			}
 
-			// 2. 색깔 지정
-			SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), static_cast<WORD>(command.color));
+			// y가 이상한대 그리면 안댐
+			if (command.position.y < 0 || command.position.y > screenSize.y - 1)
+			{
+				continue;
+			}
 
-			// 3. 출력
-			std::cout << command.image;
+			const int length = static_cast<int>(command.image.length());
+			const int startX = command.position.x;  // Actor의 위치
+			const int endX = startX + length - 1;
 
-			// 4. 색깔 복귀
-			SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), static_cast<WORD>(Color::White));
+			// x가 이상한대 그리면 안댐
+			if (endX < 0 || startX > screenSize.x - 1)
+			{
+				continue;
+			}
+
+			// 실제 보여줄 글자의 시작 위치랑 마지막 위치 계산
+			const int visibleStart = startX < 0 ? 0 : startX;
+			const int visibleEnd = endX >= screenSize.x ? screenSize.x - 1 : endX;
+
+			for (int i = visibleStart; i <= visibleEnd; ++i)
+			{
+				const int sourceIndex = i - startX;
+
+				const int index = (command.position.y * screenSize.x) + i;
+
+				if (frame->sortingOrderArray[index] > command.sortingOrder)
+				{
+					continue;
+				}
+
+				frame->charInfoArray[index].Char.AsciiChar = command.image[sourceIndex];
+				frame->charInfoArray[index].Attributes = static_cast<WORD>(command.color);
+				frame->sortingOrderArray[index] = command.sortingOrder;
+			}
 		}
+
+		// 버퍼에 배열 기록
+		GetCurrentBuffer()->Draw(frame->charInfoArray.get());
 
 		// 큐 사형
 		renderQueue.clear();
+
+		SetConsoleTextAttribute(GetCurrentBuffer()->GetScreenBuffer(), static_cast<WORD>(Color::White));
 	}
 
 	void Renderer::Present()
 	{
+		// 버퍼 교체!
+		SetConsoleActiveScreenBuffer(GetCurrentBuffer()->GetScreenBuffer());
 
+		// 버퍼 번호 교환
+		backBufferIndex = 1 - backBufferIndex;
+	}
+
+	const ScreenBuffer* const Renderer::GetCurrentBuffer() const
+	{
+		return screenBufferArray[backBufferIndex].get();
 	}
 }
