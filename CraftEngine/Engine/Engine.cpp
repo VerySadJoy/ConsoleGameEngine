@@ -6,6 +6,8 @@
 #include <stdint.h>
 #include <iostream>
 #include <cassert>
+#include <fstream>
+#include <sstream>
 
 namespace Craft
 {
@@ -16,6 +18,9 @@ namespace Craft
 		// 이미 존재한다면 뭔가 이상한거임
 		assert(!instance);
 		instance = this;
+
+		// 설정 로드
+		LoadEngineSetting();
 
 		// 입력 Boy 생성
 		input = std::make_unique<Input>();
@@ -127,6 +132,82 @@ namespace Craft
 
 	void Engine::Shutdown()
 	{
+	}
+
+	void Engine::LoadEngineSetting()
+	{
+		// 파일 열기
+		std::ifstream file("../Config/Setting.txt");
+		assert(file.is_open());
+	
+		std::string line;
+		
+		while (std::getline(file, line))
+		{
+			if (line.empty() || line[0] == '#')
+			{
+				continue;
+			}
+
+			// Parsing
+			const size_t equalPosition = line.find('=');
+
+			assert(equalPosition != std::string::npos);
+
+			auto trim = [](std::string& s)
+				{
+					const char* whiteSpace = " \t\r\n";
+
+					const size_t begin = s.find_first_not_of(whiteSpace);
+
+					if (begin == std::string::npos)
+					{
+						s.clear();
+						return;
+					}
+
+					const size_t end = s.find_last_not_of(whiteSpace);
+
+					if (begin == std::string::npos)
+					{
+						s.substr(begin, end - begin + 1);
+						return;
+					}
+				};
+
+			std::string key = line.substr(0, equalPosition);
+
+			std::string value = line.substr(equalPosition + 1);
+
+			trim(key);
+			trim(value);
+
+			assert(!key.empty() && !value.empty());
+
+
+			// 자동화, 매크로 사용할 수 있지만 템플릿 써야하니 유기 ㄱㄱ 어차피 설정이 안 큼
+			if (key == "framerate")
+			{
+				settings.frameRate = static_cast<float>(atof(value.c_str()));
+				assert(settings.frameRate > 0.0);
+				continue;
+			}
+
+			if (key == "width")
+			{
+				settings.width = static_cast<int>(atoi(value.c_str()));
+				assert(settings.width > 0);
+				continue;
+			}
+
+			if (key == "height")
+			{
+				settings.height = static_cast<int>(atoi(value.c_str()));
+				assert(settings.height > 0);
+				continue;
+			}
+		}
+		file.close();
 	}
 
 	void Engine::OnInitialize()

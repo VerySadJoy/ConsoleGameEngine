@@ -41,3 +41,9 @@ sortingOrder를 문자 셀 단위로 비교하는 이유는 무엇인가?
 Clear를 system("cls")에서 프레임/버퍼 초기화로 바꿨을 때 얻는 장점은?
 Present에서 currentBufferIndex = 1 - currentBufferIndex를 쓰는 이유는?
 Renderer와 ScreenBuffer의 책임을 분리하면 어떤 확장 이점이 생기는가?
+
+왜 화면 크기/프레임레이트를 코드 상수 대신 파일로 분리해야 하는가?
+설정을 로드하기 전에 렌더러를 생성하면 왜 문제가 생기는가?
+trim 처리가 없으면 어떤 입력 포맷에서 파싱 오류가 날 수 있는가?
+assert 기반 검증은 학습/개발 단계에서 어떤 장점이 있는가?
+GetWidth()/GetHeight()를 미리 제공해두는 이유는 무엇인가?

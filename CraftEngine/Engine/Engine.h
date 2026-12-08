@@ -15,11 +15,11 @@ namespace Craft
 		// 뭔가 나중에 파일로 관리할 수 있으면 좋을 것 같음
 		struct EngineSettings
 		{
-			float frameRate = 120.0f; // 기본 프레임 레이트
+			float frameRate = 0.0f; // 기본 프레임 레이트
 
 			// 화면 크기
-			int width = 100;
-			int height = 100;
+			int width = 0;
+			int height = 0;
 		};
 
 	public:
@@ -38,6 +38,9 @@ namespace Craft
 		}
 
 		static Engine& Get();
+		
+		inline int GetWidth() const { return settings.width; }
+		inline int GetHeight() const { return settings.height; }
 
 	protected:
 		// 입력 처리?
@@ -60,6 +63,9 @@ namespace Craft
 
 		// 엔진 끝나면 정리하는 작업? 필요한가? 보통 이런 의문이 들면 필요함
 		void Shutdown();
+
+		// 설정 로드
+		void LoadEngineSetting();
 
 	protected:
 		// 엔진 설정

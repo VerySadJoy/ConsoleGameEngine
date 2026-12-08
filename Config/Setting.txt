@@ -1,0 +1,8 @@
+# Target Frame Rate
+framerate=120
+
+# Screen Width
+width=60
+
+# Screen Height
+height=60
